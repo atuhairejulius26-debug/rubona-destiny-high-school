@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Rubona Destiny High School</string>
+    <string name="title_activity_main">Rubona Destiny High School</string>
+    <string name="package_name">ug.ac.rubonadestiny.sms</string>
+    <string name="custom_url_scheme">ug.ac.rubonadestiny.sms</string>
+</resources>

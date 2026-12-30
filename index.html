@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1419" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RDHS Mubende" />
+  <title>Rubona Destiny High School Mubende — School Management System</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== LOGIN & ACCOUNT GATE ==================== -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo school-logo-slot"></div>
+        <div>
+          <h1>RUBONA DESTINY HIGH SCHOOL — MUBENDE</h1>
+          <p>Offline School Management System &bull; Authorized Staff Login</p>
+          <span class="auth-motto">"Motto: Strive For Success"</span>
+        </div>
+      </div>
+
+      <div class="auth-tabs" id="authTabsBar">
+        <button type="button" class="auth-tab active" id="tabBtnSignIn">Sign In</button>
+        <button type="button" class="auth-tab" id="tabBtnRegister">Create / Register Account</button>
+      </div>
+
+      <div class="auth-body">
+        <div class="auth-error" id="authErrorBox"></div>
+
+        <!-- QUICK PASSWORD UNLOCK FORM (Shown after user has already signed in) -->
+        <form class="auth-form hidden" id="unlockForm">
+          <div class="unlock-user-banner">
+            <div class="unlock-avatar" id="unlockUserInitials">RD</div>
+            <div>
+              <div class="unlock-name" id="unlockUserFullName">Staff Member</div>
+              <div class="unlock-meta" id="unlockUserMeta">Role (@username)</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Enter Password to Continue <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="unlockPassword" placeholder="Enter your password" required autocomplete="current-password" />
+              <button type="button" class="pw-toggle-btn" data-target="unlockPassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-green" style="width:100%; padding:11px; margin-top:4px;">Unlock System</button>
+          <button type="button" class="btn btn-outline" id="btnSwitchAccount" style="width:100%;">Use Another Account / Full Sign In</button>
+        </form>
+
+        <!-- SIGN IN FORM -->
+        <form class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label>Duty / Role <span class="req">*</span></label>
+            <div class="duty-pills" id="loginDutyPills">
+              <button type="button" class="duty-pill active" data-duty="Headteacher">Headteacher / Headmaster</button>
+              <button type="button" class="duty-pill" data-duty="Bursar">Bursar</button>
+              <button type="button" class="duty-pill" data-duty="Secretary">Secretary</button>
+            </div>
+            <input type="hidden" id="loginDuty" value="Headteacher" />
+          </div>
+
+          <div class="form-group">
+            <label>Username <span class="req">*</span></label>
+            <input type="text" id="loginUsername" placeholder="Enter your username" required autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="loginFullName" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label>Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter password" required autocomplete="current-password" />
+              <button type="button" class="pw-toggle-btn" data-target="loginPassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Confirm Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="loginConfirmPassword" placeholder="Re-enter password to confirm" required autocomplete="current-password" />
+              <button type="button" class="pw-toggle-btn" data-target="loginConfirmPassword" aria-label="Show confirm password">Show</button>
+            </div>
+            <div class="pw-match-hint" id="loginPwMatchHint"></div>
+          </div>
+
+          <button type="submit" class="btn btn-green" style="width:100%; padding:11px; margin-top:4px;">Sign In to School System</button>
+        </form>
+
+        <!-- CREATE ACCOUNT FORM -->
+        <form class="auth-form hidden" id="registerUserForm">
+          <div class="form-group">
+            <label>Duty / Role <span class="req">*</span></label>
+            <div class="duty-pills" id="regDutyPills">
+              <button type="button" class="duty-pill active" data-duty="Headteacher">Headteacher / Headmaster</button>
+              <button type="button" class="duty-pill" data-duty="Bursar">Bursar</button>
+              <button type="button" class="duty-pill" data-duty="Secretary">Secretary</button>
+            </div>
+            <input type="hidden" id="regUserDuty" value="Headteacher" />
+          </div>
+
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="regUserFullName" placeholder="e.g. Mr. Ssempijja Charles" required />
+          </div>
+
+          <div class="form-group">
+            <label>Username <span class="req">*</span></label>
+            <input type="text" id="regUserUsername" placeholder="Choose a username (no spaces)" required />
+          </div>
+
+          <div class="form-group">
+            <label>Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="regUserPassword" placeholder="Create password (min 4 chars)" minlength="4" required autocomplete="new-password" />
+              <button type="button" class="pw-toggle-btn" data-target="regUserPassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Confirm Password <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="regUserConfirmPassword" placeholder="Confirm your password" minlength="4" required autocomplete="new-password" />
+              <button type="button" class="pw-toggle-btn" data-target="regUserConfirmPassword" aria-label="Show confirm password">Show</button>
+            </div>
+            <div class="pw-match-hint" id="regPwMatchHint"></div>
+          </div>
+
+          <button type="submit" class="btn btn-orange" style="width:100%; padding:11px; margin-top:4px;">Create Account &amp; Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR (BLACK THEME) ==================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo-wrap school-logo-slot" title="Rubona Destiny High School Logo"></div>
+        <div class="brand-text">
+          <h1>RUBONA DESTINY HIGH SCHOOL</h1>
+          <div class="brand-sub">Mubende • Uganda</div>
+          <div class="brand-motto">"Strive For Success"</div>
+        </div>
+      </div>
+
+      <div class="user-session-card" id="userSessionCard">
+        <div class="usc-name" id="activeUserFullName">Not Signed In</div>
+        <div class="usc-meta" id="activeUserMeta">Role: —</div>
+        <div class="user-session-actions">
+          <button type="button" class="btn btn-blue btn-sm" style="flex:1;" id="btnManageUsers">Users</button>
+          <button type="button" class="btn btn-orange btn-sm" style="flex:1;" id="btnLogout">Logout</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Dashboard Navigation">
+        <div class="nav-section-label">Dashboard</div>
+        <button class="nav-btn active" data-view="overview">
+          <span class="nav-dot dot-blue"></span>
+          Overview
+        </button>
+
+        <div class="nav-section-label">Academics &amp; Students</div>
+        <button class="nav-btn" data-view="students">
+          <span class="nav-dot dot-green"></span>
+          Students (Fees)
+          <span class="nav-badge" id="badge-fees">0</span>
+        </button>
+        <button class="nav-btn" data-view="student-reg">
+          <span class="nav-dot dot-blue"></span>
+          Student Registration
+          <span class="nav-badge" id="badge-students">0</span>
+        </button>
+
+        <div class="nav-section-label">Human Resource</div>
+        <button class="nav-btn" data-view="staff-reg">
+          <span class="nav-dot dot-blue"></span>
+          Staff Registration
+          <span class="nav-badge" id="badge-staff">0</span>
+        </button>
+        <button class="nav-btn" data-view="staff-pay">
+          <span class="nav-dot dot-orange"></span>
+          Staff Payment
+          <span class="nav-badge" id="badge-payroll">0</span>
+        </button>
+
+        <div class="nav-section-label">Finance &amp; Control</div>
+        <button class="nav-btn" data-view="expenses">
+          <span class="nav-dot dot-orange"></span>
+          Expenses
+          <span class="nav-badge" id="badge-expenses">0</span>
+        </button>
+        <button class="nav-btn" data-view="administration">
+          <span class="nav-dot dot-green"></span>
+          Administration
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-green btn-sm" style="width:100%;" id="btnOpenInstallModal">Download / Install App</button>
+        <label class="btn btn-blue btn-sm" style="width:100%; cursor:pointer;">
+          Upload / Change Logo
+          <input type="file" id="logoFileInput" accept="image/*" hidden />
+        </label>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-orange btn-sm" style="flex:1;" id="btnExportJson">Backup</button>
+          <label class="btn btn-outline btn-sm" style="flex:1; cursor:pointer; color:#0f1419;">
+            Restore
+            <input type="file" id="importJsonInput" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN AREA ==================== -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+          <div class="topbar-title-group">
+            <div class="topbar-crest school-logo-slot"></div>
+            <div>
+              <h2 id="pageTitle">RUBONA DESTINY HIGH SCHOOL MUBENDE</h2>
+              <p id="pageSubtitle">Motto: "Strive For Success" &bull; Integrated School Management System</p>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-actions no-print">
+          <span class="badge badge-green" id="offlineBadge" title="All data saves locally in IndexedDB">Offline Ready</span>
+          <button class="btn btn-outline btn-sm" id="btnSyncNow" title="Synchronize offline records with central SQLite database">Sync: 0 pending</button>
+          <button class="btn btn-orange btn-sm" id="btnLockScreen" title="Lock screen and require password">Lock System</button>
+          <button class="btn btn-blue btn-sm" id="btnTopInstall">Desktop / Phone App</button>
+          <button class="btn btn-outline btn-sm" id="btnLoadDemo">Load Sample Data</button>
+          <button class="btn btn-danger btn-sm" id="btnClearAll">Reset Data</button>
+          <button class="btn btn-black btn-sm" onclick="window.print()">Print View</button>
+        </div>
+      </header>
+      <div class="color-ribbon"></div>
+
+      <main class="content-body">
+        <!-- Persistent School Crest Header Banner -->
+        <section class="school-hero">
+          <div class="hero-left">
+            <div class="hero-logo-box school-logo-slot"></div>
+            <div class="hero-info">
+              <h2>RUBONA DESTINY HIGH SCHOOL — MUBENDE</h2>
+              <div class="hero-location">Comprehensive Academic, Staff &amp; Financial Management Portal</div>
+              <span class="hero-motto">"Motto: Strive For Success"</span>
+            </div>
+          </div>
+          <div class="hero-right no-print">
+            <button class="btn btn-orange" onclick="switchView('student-reg')">+ Register Student</button>
+            <button class="btn btn-green" onclick="switchView('students')">+ Record Fees</button>
+            <button class="btn btn-blue" onclick="switchView('administration')">View Profit / Loss</button>
+          </div>
+        </section>
+
+        <!-- Global Academic Year & Term Arrangement Bar -->
+        <section class="period-bar no-print" id="globalPeriodBar">
+          <div class="period-bar-left">
+            <span class="period-bar-title">Arrange By Year &amp; Term:</span>
+            <select id="globalYearFilter" aria-label="Global Academic Year Filter"></select>
+            <select id="globalTermFilter" aria-label="Global Term Filter">
+              <option value="ALL">All Terms (Term 1, 2 &amp; 3)</option>
+              <option value="Term 1">Term 1</option>
+              <option value="Term 2">Term 2</option>
+              <option value="Term 3">Term 3</option>
+            </select>
+            <button type="button" class="toggle-pill active" id="btnToggleGroupByPeriod">
+              Grouped Separately by Year &amp; Term: ON
+            </button>
+          </div>
+          <div style="font-size:0.79rem; color:var(--text-muted); font-weight:600;" id="periodSummaryLabel">
+            Showing all Years &amp; Terms arranged separately
+          </div>
+        </section>
+
+        <!-- ==================== 1. OVERVIEW SECTION ==================== -->
+        <section id="view-overview" class="view-section active">
+          <div class="kpi-grid" id="overviewKpis"></div>
+
+          <div class="split-grid">
+            <div class="panel">
+              <div class="panel-header dark-header">
+                <h3>Students &amp; Fees by Class (S1 – S6)</h3>
+                <button class="btn btn-orange btn-sm" onclick="switchView('students')">Open Students</button>
+              </div>
+              <div class="panel-body">
+                <div class="bar-chart" id="overviewClassChart"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header dark-header">
+                <h3>Quick Financial Summary</h3>
+                <button class="btn btn-green btn-sm" onclick="switchView('administration')">Full Report</button>
+              </div>
+              <div class="panel-body" id="overviewFinanceSummary"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header dark-header">
+              <h3>Records Arranged Separately by Year &amp; Term</h3>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Year &amp; Term</th>
+                      <th class="num">Students Enrolled</th>
+                      <th class="num">Fees Paid</th>
+                      <th class="num">Staff Pay + Allowances</th>
+                      <th class="num">Expenses</th>
+                      <th class="num">Profit / (Loss)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewYearTermBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. STUDENTS (FEES) SECTION ==================== -->
+        <section id="view-students" class="view-section">
+          <div class="class-tabs" id="feesClassTabs"></div>
+
+          <div class="kpi-grid" id="feesClassKpis"></div>
+
+          <div class="panel no-print">
+            <div class="panel-header dark-header">
+              <h3 id="feesFormTitle">Record Student Fee Payment — Senior One</h3>
+              <span class="badge badge-orange" id="feesEditBadge" style="display:none;">Editing Record</span>
+            </div>
+            <div class="panel-body">
+              <form id="feesForm">
+                <input type="hidden" id="feeId" />
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Class <span class="req">*</span></label>
+                    <select id="feeClass" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label>Term <span class="req">*</span></label>
+                    <select id="feeTerm" required>
+                      <option value="Term 1">Term 1</option>
+                      <option value="Term 2">Term 2</option>
+                      <option value="Term 3">Term 3</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Year <span class="req">*</span></label>
+                    <input type="number" id="feeYear" min="2020" max="2050" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Select Registered Student (Optional)</label>
+                    <select id="feeStudentSelect">
+                      <option value="">-- Type manually or pick registered --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Student Name <span class="req">*</span></label>
+                    <input type="text" id="feeStudentName" placeholder="Full name of student" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Sex <span class="req">*</span></label>
+                    <select id="feeSex" required>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Sponsorship of Student <span class="req">*</span></label>
+                    <select id="feeSponsorship" required>
+                      <option value="Private / Self-Sponsored">Private / Self-Sponsored</option>
+                      <option value="Government / USE">Government / USE</option>
+                      <option value="School Bursary">School Bursary</option>
+                      <option value="NGO / Scholarship">NGO / Scholarship</option>
+                      <option value="Staff Child">Staff Child</option>
+                      <option value="Orphan / Vulnerable Support">Orphan / Vulnerable Support</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Total Fees (UGX) <span class="req">*</span></label>
+                    <input type="number" id="feeTotal" min="0" step="500" placeholder="e.g. 450000" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Amount Paid (UGX) <span class="req">*</span></label>
+                    <input type="number" id="feePaid" min="0" step="500" placeholder="e.g. 300000" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Balance (Auto-Calculated)</label>
+                    <input type="text" id="feeBalanceDisplay" class="calc-field" readonly value="UGX 0" />
+                  </div>
+                  <div class="form-group span-2">
+                    <label>Date of Payment (Month, Day, Year) <span class="req">*</span></label>
+                    <div class="mdy-group">
+                      <select id="feePayMonth" required aria-label="Payment Month"></select>
+                      <input type="number" id="feePayDay" min="1" max="31" placeholder="Day" required aria-label="Payment Day" />
+                      <input type="number" id="feePayYear" min="2020" max="2050" placeholder="Year" required aria-label="Payment Year" />
+                    </div>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-green">Save Fee Record</button>
+                  <button type="button" class="btn btn-outline" id="btnResetFeeForm">Clear Form</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3 id="feesTableTitle">Student Fee Records</h3>
+              <div class="toolbar-filters no-print">
+                <input type="text" id="feeSearch" placeholder="Search student name..." />
+                <select id="feeFilterTerm">
+                  <option value="ALL">All Terms</option>
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                  <option value="Term 3">Term 3</option>
+                </select>
+                <select id="feeFilterYear"></select>
+                <button class="btn btn-blue btn-sm" id="btnExportFeesCsv">Export CSV</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Class</th>
+                      <th>Term / Year</th>
+                      <th>Student Name</th>
+                      <th>Sponsorship</th>
+                      <th class="num">Total Fees</th>
+                      <th class="num">Amount Paid</th>
+                      <th class="num">Balance</th>
+                      <th>Date of Payment</th>
+                      <th>Status</th>
+                      <th class="no-print">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="feesTableBody"></tbody>
+                  <tfoot id="feesTableFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. STUDENT REGISTRATION SECTION ==================== -->
+        <section id="view-student-reg" class="view-section">
+          <div class="class-tabs" id="regClassTabs"></div>
+
+          <div class="panel no-print">
+            <div class="panel-header dark-header">
+              <h3 id="regFormTitle">Register New Student — Senior One</h3>
+              <span class="badge badge-blue" id="regEditBadge" style="display:none;">Editing Student</span>
+            </div>
+            <div class="panel-body">
+              <form id="studentRegForm">
+                <input type="hidden" id="stuId" />
+                <input type="hidden" id="stuPhotoData" />
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Class <span class="req">*</span></label>
+                    <select id="stuClass" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label>Term <span class="req">*</span></label>
+                    <select id="stuTerm" required>
+                      <option value="Term 1">Term 1</option>
+                      <option value="Term 2">Term 2</option>
+                      <option value="Term 3">Term 3</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Year <span class="req">*</span></label>
+                    <input type="number" id="stuYear" min="2020" max="2050" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Student Name <span class="req">*</span></label>
+                    <input type="text" id="stuName" placeholder="Surname Firstname Othername" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Sex <span class="req">*</span></label>
+                    <select id="stuSex" required>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>NIN (National ID Number)</label>
+                    <input type="text" id="stuNin" placeholder="e.g. CM08012345678X" />
+                  </div>
+                  <div class="form-group">
+                    <label>LIN (Learner ID Number)</label>
+                    <input type="text" id="stuLin" placeholder="e.g. LIN-2026-00145" />
+                  </div>
+                  <div class="form-group span-2">
+                    <label>Date of Birth (Month, Day, Year) <span class="req">*</span></label>
+                    <div class="mdy-group">
+                      <select id="stuDobMonth" required></select>
+                      <input type="number" id="stuDobDay" min="1" max="31" placeholder="Day" required />
+                      <input type="number" id="stuDobYear" min="1990" max="2025" placeholder="Year" required />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Father's Name</label>
+                    <input type="text" id="stuFather" placeholder="Father's full name" />
+                  </div>
+                  <div class="form-group">
+                    <label>Mother's Name</label>
+                    <input type="text" id="stuMother" placeholder="Mother's full name" />
+                  </div>
+                  <div class="form-group">
+                    <label>Guardian's Name (if applicable)</label>
+                    <input type="text" id="stuGuardian" placeholder="Guardian's full name" />
+                  </div>
+                  <div class="form-group">
+                    <label>Parents' / Guardian's Contact <span class="req">*</span></label>
+                    <input type="tel" id="stuParentContact" placeholder="e.g. 0772 123 456" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Type of Sponsorship <span class="req">*</span></label>
+                    <select id="stuSponsorship" required>
+                      <option value="Private / Self-Sponsored">Private / Self-Sponsored</option>
+                      <option value="Government / USE">Government / USE</option>
+                      <option value="School Bursary">School Bursary</option>
+                      <option value="NGO / Scholarship">NGO / Scholarship</option>
+                      <option value="Staff Child">Staff Child</option>
+                      <option value="Orphan / Vulnerable Support">Orphan / Vulnerable Support</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Nationality <span class="req">*</span></label>
+                    <input type="text" id="stuNationality" value="Ugandan" required />
+                  </div>
+                  <div class="form-group">
+                    <label>District <span class="req">*</span></label>
+                    <input type="text" id="stuDistrict" value="Mubende" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Subcounty <span class="req">*</span></label>
+                    <input type="text" id="stuSubcounty" placeholder="e.g. Rubona / Mubende Municipality" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Village <span class="req">*</span></label>
+                    <input type="text" id="stuVillage" placeholder="Village / LC1" required />
+                  </div>
+                  <div class="form-group span-2">
+                    <label>Student Photo</label>
+                    <div class="photo-upload-box">
+                      <div class="photo-preview" id="stuPhotoPreview">No Photo</div>
+                      <div style="flex:1;">
+                        <input type="file" id="stuPhotoInput" accept="image/*" />
+                        <small style="color:var(--text-muted); display:block; margin-top:4px;">Upload passport photo (JPG/PNG). Automatically resized &amp; saved.</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-blue">Register / Save Student</button>
+                  <button type="button" class="btn btn-outline" id="btnResetStuForm">Clear Form</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3 id="regTableTitle">Registered Students</h3>
+              <div class="toolbar-filters no-print">
+                <input type="text" id="stuSearch" placeholder="Search name, NIN, LIN, village..." />
+                <select id="stuFilterSponsor">
+                  <option value="ALL">All Sponsorships</option>
+                  <option value="Private / Self-Sponsored">Private / Self-Sponsored</option>
+                  <option value="Government / USE">Government / USE</option>
+                  <option value="School Bursary">School Bursary</option>
+                  <option value="NGO / Scholarship">NGO / Scholarship</option>
+                  <option value="Staff Child">Staff Child</option>
+                  <option value="Orphan / Vulnerable Support">Orphan / Vulnerable Support</option>
+                </select>
+                <button class="btn btn-blue btn-sm" id="btnExportStuCsv">Export CSV</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Class / Term &amp; Year</th>
+                      <th>NIN / LIN</th>
+                      <th>Date of Birth</th>
+                      <th>Parents / Guardian</th>
+                      <th>Contact</th>
+                      <th>Sponsorship</th>
+                      <th>Origin (Nat / Dist / Sub / Vil)</th>
+                      <th class="no-print">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentRegTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. STAFF REGISTRATION SECTION ==================== -->
+        <section id="view-staff-reg" class="view-section">
+          <div class="panel no-print">
+            <div class="panel-header dark-header">
+              <h3>Staff Registration Form</h3>
+              <span class="badge badge-blue" id="staffEditBadge" style="display:none;">Editing Staff</span>
+            </div>
+            <div class="panel-body">
+              <form id="staffRegForm">
+                <input type="hidden" id="staffId" />
+                <input type="hidden" id="staffPhotoData" />
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Staff Full Name <span class="req">*</span></label>
+                    <input type="text" id="staffName" placeholder="Full name" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Sex <span class="req">*</span></label>
+                    <select id="staffSex" required>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Duty / Role <span class="req">*</span></label>
+                    <input type="text" id="staffDuty" list="dutySuggestions" placeholder="e.g. Headteacher, Teacher, Bursar" required />
+                    <datalist id="dutySuggestions">
+                      <option value="Headteacher" />
+                      <option value="Deputy Headteacher" />
+                      <option value="Director of Studies" />
+                      <option value="Senior Teacher" />
+                      <option value="Subject Teacher" />
+                      <option value="School Bursar" />
+                      <option value="Secretary" />
+                      <option value="Matron / Patron" />
+                      <option value="Lab Technician" />
+                      <option value="Librarian" />
+                      <option value="Cook" />
+                      <option value="Security / Askari" />
+                      <option value="Cleaner / Compound" />
+                    </datalist>
+                  </div>
+                  <div class="form-group span-2">
+                    <label>Date of Birth (Month, Day, Year) <span class="req">*</span></label>
+                    <div class="mdy-group">
+                      <select id="staffDobMonth" required></select>
+                      <input type="number" id="staffDobDay" min="1" max="31" placeholder="Day" required />
+                      <input type="number" id="staffDobYear" min="1940" max="2012" placeholder="Year" required />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Contact 1 (Primary) <span class="req">*</span></label>
+                    <input type="tel" id="staffContact1" placeholder="e.g. 0772 000 111" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Contact 2 (Alternative) <span class="req">*</span></label>
+                    <input type="tel" id="staffContact2" placeholder="e.g. 0701 000 222" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="staffEmail" placeholder="staff@rubonadestiny.ac.ug" />
+                  </div>
+                  <div class="form-group">
+                    <label>Nationality <span class="req">*</span></label>
+                    <input type="text" id="staffNationality" value="Ugandan" required />
+                  </div>
+                  <div class="form-group">
+                    <label>District <span class="req">*</span></label>
+                    <input type="text" id="staffDistrict" value="Mubende" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Subcounty <span class="req">*</span></label>
+                    <input type="text" id="staffSubcounty" placeholder="Subcounty" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Village <span class="req">*</span></label>
+                    <input type="text" id="staffVillage" placeholder="Village" required />
+                  </div>
+                  <div class="form-group span-2">
+                    <label>Staff Photo</label>
+                    <div class="photo-upload-box">
+                      <div class="photo-preview" id="staffPhotoPreview">No Photo</div>
+                      <div style="flex:1;">
+                        <input type="file" id="staffPhotoInput" accept="image/*" />
+                        <small style="color:var(--text-muted); display:block; margin-top:4px;">Upload staff passport photo (JPG/PNG).</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-blue">Register / Save Staff</button>
+                  <button type="button" class="btn btn-outline" id="btnResetStaffForm">Clear Form</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Registered Staff Directory</h3>
+              <div class="toolbar-filters no-print">
+                <input type="text" id="staffSearch" placeholder="Search staff name or duty..." />
+                <button class="btn btn-blue btn-sm" id="btnExportStaffCsv">Export CSV</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Staff Member</th>
+                      <th>Duty</th>
+                      <th>Date of Birth</th>
+                      <th>Contacts (1 &amp; 2)</th>
+                      <th>Email</th>
+                      <th>Origin (Nat / Dist / Sub / Vil)</th>
+                      <th class="no-print">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="staffRegTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. STAFF PAYMENT SECTION ==================== -->
+        <section id="view-staff-pay" class="view-section">
+          <div class="kpi-grid" id="payrollKpis"></div>
+
+          <div class="panel no-print">
+            <div class="panel-header dark-header">
+              <h3>Record Staff Payment &amp; Allowances</h3>
+              <span class="badge badge-orange" id="payEditBadge" style="display:none;">Editing Payroll</span>
+            </div>
+            <div class="panel-body">
+              <form id="staffPayForm">
+                <input type="hidden" id="payId" />
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Select Registered Staff (Optional)</label>
+                    <select id="payStaffSelect">
+                      <option value="">-- Type manually or pick registered staff --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Staff Name <span class="req">*</span></label>
+                    <input type="text" id="payName" placeholder="Staff full name" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Sex <span class="req">*</span></label>
+                    <select id="paySex" required>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Duty <span class="req">*</span></label>
+                    <input type="text" id="payDuty" placeholder="Duty / Role" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Term <span class="req">*</span></label>
+                    <select id="payTerm" required>
+                      <option value="Term 1">Term 1</option>
+                      <option value="Term 2">Term 2</option>
+                      <option value="Term 3">Term 3</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Days Attended <span class="req">*</span></label>
+                    <input type="number" id="payDays" min="0" max="31" step="0.5" placeholder="e.g. 26" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Amount Paid Per Day (UGX) <span class="req">*</span></label>
+                    <input type="number" id="payRate" min="0" step="500" placeholder="e.g. 25000" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Total Amount Paid Monthly (Auto: Days &times; Daily)</label>
+                    <input type="text" id="payMonthlyDisplay" class="calc-field" readonly value="UGX 0" />
+                  </div>
+                  <div class="form-group span-2">
+                    <label>Date of Payment (Month, Day, Year) <span class="req">*</span></label>
+                    <div class="mdy-group">
+                      <select id="payMonth" required></select>
+                      <input type="number" id="payDay" min="1" max="31" placeholder="Day" required />
+                      <input type="number" id="payYear" min="2020" max="2050" placeholder="Year" required />
+                    </div>
+                  </div>
+
+                  <!-- Allowances Section -->
+                  <div class="form-group span-full">
+                    <label>Allowances (Type of Allowance &amp; Amount in UGX)</label>
+                    <div class="allowance-builder">
+                      <div id="allowanceRows"></div>
+                      <button type="button" class="btn btn-blue btn-sm" id="btnAddAllowanceRow" style="margin-top:8px;">+ Add Another Allowance</button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Total Allowances (Auto)</label>
+                    <input type="text" id="payTotalAllowancesDisplay" class="calc-field" readonly value="UGX 0" />
+                  </div>
+                  <div class="form-group">
+                    <label>Gross Pay (Monthly + Allowances)</label>
+                    <input type="text" id="payGrossDisplay" class="calc-field" readonly value="UGX 0" />
+                  </div>
+                  <div class="form-group">
+                    <label>Salary Advance Taken (UGX)</label>
+                    <input type="number" id="payAdvance" min="0" step="500" value="0" />
+                  </div>
+                  <div class="form-group">
+                    <label>Balance of Salary After Advance (Auto)</label>
+                    <input type="text" id="payBalanceDisplay" class="calc-field warn" readonly value="UGX 0" />
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-orange">Save Staff Payment</button>
+                  <button type="button" class="btn btn-outline" id="btnResetPayForm">Clear Form</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Staff Payment &amp; Allowances Ledger</h3>
+              <div class="toolbar-filters no-print">
+                <input type="text" id="paySearch" placeholder="Search staff name or duty..." />
+                <select id="payFilterMonth"></select>
+                <select id="payFilterTerm">
+                  <option value="ALL">All Terms</option>
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                  <option value="Term 3">Term 3</option>
+                </select>
+                <button class="btn btn-blue btn-sm" id="btnExportPayCsv">Export CSV</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name &amp; Duty</th>
+                      <th>Term / Date</th>
+                      <th class="num">Days &times; Daily Rate</th>
+                      <th class="num">Monthly Pay</th>
+                      <th>Allowances Breakdown</th>
+                      <th class="num">Total Allowances</th>
+                      <th class="num">Salary Advance</th>
+                      <th class="num">Balance After Advance</th>
+                      <th class="no-print">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="staffPayTableBody"></tbody>
+                  <tfoot id="staffPayTableFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. EXPENSES SECTION ==================== -->
+        <section id="view-expenses" class="view-section">
+          <div class="kpi-grid" id="expensesKpis"></div>
+
+          <div class="panel no-print">
+            <div class="panel-header dark-header">
+              <h3>Record School Expense</h3>
+              <span class="badge badge-orange" id="expEditBadge" style="display:none;">Editing Expense</span>
+            </div>
+            <div class="panel-body">
+              <form id="expenseForm">
+                <input type="hidden" id="expId" />
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Expense Name / Item <span class="req">*</span></label>
+                    <input type="text" id="expName" placeholder="e.g. Food Supplies, Chalk, Electricity" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Amount (UGX) <span class="req">*</span></label>
+                    <input type="number" id="expAmount" min="0" step="500" placeholder="e.g. 150000" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Term <span class="req">*</span></label>
+                    <select id="expTerm" required>
+                      <option value="Term 1">Term 1</option>
+                      <option value="Term 2">Term 2</option>
+                      <option value="Term 3">Term 3</option>
+                    </select>
+                  </div>
+                  <div class="form-group span-2">
+                    <label>Date (Month, Day, Year) <span class="req">*</span></label>
+                    <div class="mdy-group">
+                      <select id="expMonth" required></select>
+                      <input type="number" id="expDay" min="1" max="31" placeholder="Day" required />
+                      <input type="number" id="expYear" min="2020" max="2050" placeholder="Year" required />
+                    </div>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-orange">Save Expense</button>
+                  <button type="button" class="btn btn-outline" id="btnResetExpForm">Clear Form</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>School Expenses Register</h3>
+              <div class="toolbar-filters no-print">
+                <input type="text" id="expSearch" placeholder="Search expense name..." />
+                <select id="expFilterMonth"></select>
+                <select id="expFilterTerm">
+                  <option value="ALL">All Terms</option>
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                  <option value="Term 3">Term 3</option>
+                </select>
+                <button class="btn btn-blue btn-sm" id="btnExportExpCsv">Export CSV</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Expense Name</th>
+                      <th>Term</th>
+                      <th>Date (Month, Day, Year)</th>
+                      <th class="num">Amount (UGX)</th>
+                      <th class="no-print">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expensesTableBody"></tbody>
+                  <tfoot id="expensesTableFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. ADMINISTRATION SECTION ==================== -->
+        <section id="view-administration" class="view-section">
+          <!-- Period Selectors -->
+          <div class="panel no-print">
+            <div class="panel-header dark-header">
+              <h3>Administration Financial Filter (Per Month &amp; Per Term Analysis)</h3>
+              <div class="toolbar-filters">
+                <select id="adminYear" aria-label="Administration Year"></select>
+                <select id="adminMonth" aria-label="Administration Month"></select>
+                <select id="adminTerm" aria-label="Administration Term">
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                  <option value="Term 3">Term 3</option>
+                </select>
+                <button class="btn btn-green btn-sm" onclick="window.print()">Print Financial Statement</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profit or Loss Banner -->
+          <div id="adminProfitBanner"></div>
+
+          <!-- Automatic Administration Summary Cards -->
+          <div class="kpi-grid" id="adminKpis"></div>
+
+          <!-- Amount Invested Entry Form (Per Month / Per Term) -->
+          <div class="split-grid">
+            <div class="panel no-print">
+              <div class="panel-header dark-header">
+                <h3>Enter Amount Invested (Per Month / Per Term)</h3>
+              </div>
+              <div class="panel-body">
+                <form id="investmentForm">
+                  <input type="hidden" id="invId" />
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>Investment Period Type <span class="req">*</span></label>
+                      <select id="invPeriodType" required>
+                        <option value="Per Month">Per Month</option>
+                        <option value="Per Term">Per Term</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Amount Invested (UGX) <span class="req">*</span></label>
+                      <input type="number" id="invAmount" min="0" step="1000" placeholder="e.g. 5000000" required />
+                    </div>
+                    <div class="form-group">
+                      <label>Term <span class="req">*</span></label>
+                      <select id="invTerm" required>
+                        <option value="Term 1">Term 1</option>
+                        <option value="Term 2">Term 2</option>
+                        <option value="Term 3">Term 3</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Month <span class="req">*</span></label>
+                      <select id="invMonth" required></select>
+                    </div>
+                    <div class="form-group">
+                      <label>Year <span class="req">*</span></label>
+                      <input type="number" id="invYear" min="2020" max="2050" required />
+                    </div>
+                    <div class="form-group">
+                      <label>Source / Note</label>
+                      <input type="text" id="invNote" placeholder="e.g. Directors Capital Injection" />
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-blue">Save Amount Invested</button>
+                    <button type="button" class="btn btn-outline" id="btnResetInvForm">Clear</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header dark-header">
+                <h3>Recorded Investments Ledger</h3>
+              </div>
+              <div class="panel-body">
+                <div class="table-wrap">
+                  <table style="min-width:460px;">
+                    <thead>
+                      <tr>
+                        <th>Period Type</th>
+                        <th>Month / Term / Year</th>
+                        <th>Note</th>
+                        <th class="num">Amount Invested</th>
+                        <th class="no-print">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="investmentsTableBody"></tbody>
+                    <tfoot id="investmentsTableFoot"></tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fees Paid by Students According to Classes (Per Month, Per Term, General Total) -->
+          <div class="panel">
+            <div class="panel-header dark-header">
+              <h3>Total Fees Paid by Students According to Classes (S1 – S6)</h3>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Class</th>
+                      <th class="num" id="thClassMonth">Selected Month Fees Paid</th>
+                      <th class="num" id="thClassTerm">Selected Term Fees Paid</th>
+                      <th class="num">All-Time Total Fees Paid</th>
+                      <th class="num">Outstanding Balances (All-Time)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminClassFeesBody"></tbody>
+                  <tfoot id="adminClassFeesFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complete Income, Expenditure, Profit / Loss Comparison Table -->
+          <div class="panel">
+            <div class="panel-header dark-header">
+              <h3>Comprehensive Administration Financial Statement (Per Month, Per Term &amp; General Total)</h3>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Financial Metric</th>
+                      <th class="num" id="thStmtMonth">Selected Month</th>
+                      <th class="num" id="thStmtTerm">Selected Term</th>
+                      <th class="num">General Total (All Records)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminStatementBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Separate Year & Term Breakdown Table -->
+          <div class="panel">
+            <div class="panel-header dark-header">
+              <h3>Financial Summary Arranged Separately by Year &amp; Term</h3>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Academic Year &amp; Term</th>
+                      <th class="num">Amount Invested</th>
+                      <th class="num">Total Fees Paid</th>
+                      <th class="num">Total Allowances</th>
+                      <th class="num">Total Paid to Staff</th>
+                      <th class="num">Total Expenses</th>
+                      <th class="num">Profit / (Loss) Made</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminYearTermBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security & Financial Audit Log (Headteacher & Bursar) -->
+          <div class="panel" id="auditLogPanel">
+            <div class="panel-header dark-header">
+              <h3>Security &amp; Financial Audit Trail</h3>
+              <button type="button" class="btn btn-blue btn-sm no-print" id="btnRefreshAudit">Refresh Audit Log</button>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>User &amp; Role</th>
+                      <th>Action</th>
+                      <th>Module</th>
+                      <th>Summary</th>
+                    </tr>
+                  </thead>
+                  <tbody id="auditLogTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== DETAIL / RECEIPT MODAL ==================== -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Record Details</h3>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-green btn-sm no-print" onclick="window.print()">Print</button>
+          <button class="btn btn-orange btn-sm no-print" id="btnCloseModal">Close</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="db-sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

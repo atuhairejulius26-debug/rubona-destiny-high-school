@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f1419" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="RDHS Mubende" />
-  <title>Download Rubona Destiny High School App — Desktop &amp; Phone (Offline)</title>
+  <title>Download Rubona Destiny High School App — Android (.apk) &amp; Windows (.exe)</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="favicon.ico" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
@@ -31,7 +31,7 @@
     .hero {
       background: linear-gradient(135deg, var(--black) 0%, #16222f 60%, #0c4a6e 100%);
       color: #fff;
-      padding: 36px 20px;
+      padding: 34px 20px;
       border-bottom: 5px solid var(--orange);
       text-align: center;
     }
@@ -47,7 +47,7 @@
       overflow: hidden;
     }
     .logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
-    .hero h1 { font-size: 1.55rem; font-weight: 800; }
+    .hero h1 { font-size: 1.52rem; font-weight: 800; }
     .hero p { color: var(--light-blue); margin-top: 4px; font-weight: 600; }
     .motto {
       display: inline-block;
@@ -69,7 +69,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
     }
     .card {
@@ -87,16 +87,16 @@
     .card.orange { border-top: 5px solid var(--orange); }
     .card h2 { font-size: 1.08rem; font-weight: 800; }
     .card p, .card li { font-size: 0.88rem; color: #475569; }
-    .card ul { padding-left: 18px; display: grid; gap: 4px; }
+    .card ul { padding-left: 18px; display: grid; gap: 5px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 16px;
+      padding: 12px 16px;
       border-radius: 8px;
       border: none;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       text-decoration: none;
       cursor: pointer;
       color: #fff;
@@ -115,94 +115,57 @@
       background: #dcfce7;
       color: #166534;
     }
-    .hidden { display: none; }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="logo"><img src="./logo.jpg" alt="Rubona Destiny High School Logo" /></div>
     <h1>RUBONA DESTINY HIGH SCHOOL — MUBENDE</h1>
-    <p>Download &amp; Install Independent Offline School Management App</p>
+    <p>Download Independent Offline Application for Android Phone &amp; Windows PC</p>
     <span class="motto">"Motto: Strive For Success"</span>
   </header>
 
   <main class="container">
-    <div class="card" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; border-left:5px solid var(--black);">
+    <div class="card" style="border-left:5px solid var(--black);">
       <div>
-        <span class="status-pill" id="swStatus">Ready for 100% Offline Installation</span>
-        <p style="margin-top:6px;">Once installed or downloaded, the app runs <strong>independently without internet</strong> on Windows computers, Android phones, and iPhones.</p>
+        <span class="status-pill">100% Independent Offline Apps (Not a Shortcut &bull; No Browser Needed)</span>
+        <p style="margin-top:8px;">Download the real installer for your device below. Once installed, it opens as its own standalone app with the <strong>Rubona Destiny High School</strong> badge icon and works completely offline without opening Chrome, Edge, or any browser.</p>
       </div>
-      <a href="./index.html" class="btn btn-black">Open School System Now</a>
     </div>
 
     <div class="grid">
       <section class="card green">
-        <h2>1. Install Directly on Desktop or Phone (PWA)</h2>
-        <p>Installs the app with the official school badge icon directly onto your Windows Desktop or Phone Home Screen. No browser window or internet needed after install.</p>
+        <h2>1. Android Phone App (.apk)</h2>
+        <p>Real standalone Android application (<strong>Rubona.Destiny.High.School.apk</strong>) with the school badge icon.</p>
         <ul>
-          <li><strong>Android (Chrome):</strong> Tap <em>Install App Now</em> below, or Chrome Menu (&vellip;) &rarr; <strong>Install app</strong>.</li>
-          <li><strong>iPhone / iPad (Safari):</strong> Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</li>
-          <li><strong>Windows / Mac (Chrome or Edge):</strong> Click the <strong>Install</strong> icon in the address bar or click below.</li>
+          <li>Not a browser shortcut — installs like any normal Android app.</li>
+          <li>Runs 100% offline with local IndexedDB vault &amp; password lock.</li>
+          <li>If Android asks, tap <strong>Settings &rarr; Allow from this source</strong>, then tap <strong>Install</strong>.</li>
         </ul>
-        <button type="button" class="btn btn-green hidden" id="btnPwaInstall">Install App Now (Desktop / Phone)</button>
-        <a href="./index.html" class="btn btn-green" id="btnOpenForPwa">Open &amp; Install App</a>
-      </section>
-
-      <section class="card orange">
-        <h2>2. Download Independent Phone App File</h2>
-        <p>Downloads a single self-contained offline file (<strong>Rubona_Destiny_Phone_App.html</strong>) with the school badge logo, login lock, IndexedDB database, and all modules inside.</p>
-        <ul>
-          <li>Works offline even if opened directly from Phone Files without internet.</li>
-          <li>Easy to share over WhatsApp, Bluetooth, or USB.</li>
-        </ul>
-        <a href="./Rubona_Destiny_Phone_App.html" download="Rubona_Destiny_Phone_App.html" class="btn btn-orange">Download Phone Offline App (.html)</a>
+        <a href="https://github.com/atuhairejulius26-debug/rubona-destiny-high-school/releases/download/v2.0.0/Rubona.Destiny.High.School.apk" download="Rubona.Destiny.High.School.apk" class="btn btn-green">Download Android App (.apk)</a>
       </section>
 
       <section class="card blue">
-        <h2>3. Download Windows Desktop App (.exe)</h2>
-        <p>Complete standalone Windows desktop executable (<strong>Rubona Destiny High School.exe</strong>) with embedded SQLite database, password lock, and zero browser usage.</p>
+        <h2>2. Windows PC Desktop App (.exe)</h2>
+        <p>Complete standalone Windows desktop application (<strong>Rubona.Destiny.High.School.exe</strong>) with embedded SQLite database.</p>
         <ul>
-          <li>Runs independently on Windows 10 / 11 offline.</li>
+          <li>Not a shortcut — complete standalone <code>.exe</code> with school badge icon.</li>
           <li>Never opens Chrome, Edge, or any browser.</li>
+          <li>Works 100% offline on Windows 10 / 11 computers.</li>
         </ul>
-        <a href="./dist/Rubona%20Destiny%20High%20School.exe" download="Rubona Destiny High School.exe" class="btn btn-blue" id="btnDownloadExe">Download Windows App (.exe)</a>
+        <a href="https://github.com/atuhairejulius26-debug/rubona-destiny-high-school/releases/download/v2.0.0/Rubona.Destiny.High.School.exe" download="Rubona.Destiny.High.School.exe" class="btn btn-blue">Download Windows PC App (.exe)</a>
+      </section>
+
+      <section class="card orange">
+        <h2>3. Open Offline-Capable Web / iPhone App</h2>
+        <p>For iPhone / iPad (Safari &rarr; Share &rarr; Add to Home Screen) or opening directly in a browser.</p>
+        <ul>
+          <li>Stores all records locally on your device.</li>
+          <li>Also available as a single offline file (<code>Rubona_Destiny_Phone_App.html</code>).</li>
+        </ul>
+        <a href="./index.html" class="btn btn-orange">Open School System</a>
       </section>
     </div>
   </main>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").then(() => {
-        document.getElementById("swStatus").textContent = "Offline Cache Active • Ready to Install";
-      }).catch(() => {});
-    }
-
-    let deferredPrompt = null;
-    const pwaBtn = document.getElementById("btnPwaInstall");
-    const openBtn = document.getElementById("btnOpenForPwa");
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      pwaBtn.classList.remove("hidden");
-      openBtn.classList.add("hidden");
-    });
-
-    pwaBtn.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-    });
-
-    // If hosted on GitHub Pages without dist/.exe in git, point to GitHub Releases if configured
-    fetch("./dist/Rubona%20Destiny%20High%20School.exe", { method: "HEAD" }).then((r) => {
-      if (!r.ok) {
-        const exeBtn = document.getElementById("btnDownloadExe");
-        exeBtn.href = "https://github.com/atuhairejulius26-debug/rubona-destiny-high-school/releases/latest/download/Rubona.Destiny.High.School.exe";
-        exeBtn.textContent = "Download Windows .exe (GitHub Release)";
-      }
-    }).catch(() => {});
-  </script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f1419" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -73,6 +73,12 @@
 html,
 body {
   height: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  touch-action: pan-y;
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   background-color: var(--bg);
   color: var(--text);
@@ -87,6 +93,9 @@ body {
 .app-shell {
   display: flex;
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 /* Sidebar (Black theme with Light Blue, Orange, Green highlights) */
@@ -102,7 +111,6 @@ body {
   bottom: 0;
   z-index: 100;
   border-right: 3px solid var(--orange);
-  transition: transform 0.25s ease;
 }
 
 .sidebar-brand {
@@ -193,7 +201,6 @@ body {
   font-weight: 600;
   cursor: pointer;
   text-align: left;
-  transition: all 0.18s ease;
   border-left: 3px solid transparent;
 }
 
@@ -244,9 +251,11 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
-/* Top Header Bar */
+/* Top Header Bar (Static inside app, never moving) */
 .topbar {
   min-height: var(--topbar-height);
   height: auto;
@@ -258,8 +267,7 @@ body {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  position: sticky;
-  top: 0;
+  position: static;
   z-index: 60;
   box-shadow: var(--shadow-sm);
 }
@@ -358,6 +366,8 @@ body {
 .content-body {
   padding: 24px 26px 48px;
   flex: 1;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 /* ==========================================================================
@@ -456,11 +466,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .kpi-card:hover {
-  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
@@ -549,7 +557,6 @@ body {
   font-weight: 700;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.16s ease;
 }
 
 .class-tab:hover {
@@ -734,7 +741,6 @@ input[readonly],
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.16s ease;
   white-space: nowrap;
 }
 
@@ -825,7 +831,10 @@ input[readonly],
 
 .table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
@@ -1000,7 +1009,6 @@ tfoot td {
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--light-blue-dark), var(--green));
-  transition: width 0.35s ease;
 }
 
 /* ==========================================================================
@@ -1065,16 +1073,10 @@ tfoot td {
   box-shadow: var(--shadow-md);
   font-size: 0.86rem;
   font-weight: 600;
-  animation: slideIn 0.2s ease;
 }
 
 .toast.warn { border-left-color: var(--orange); }
 .toast.info { border-left-color: var(--light-blue); }
-
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 
 .view-section {
   display: none;
@@ -1098,6 +1100,8 @@ tfoot td {
   justify-content: center;
   padding: 24px 16px;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: none;
 }
 
 .auth-overlay.hidden {
@@ -1187,7 +1191,6 @@ tfoot td {
   color: var(--text-muted);
   cursor: pointer;
   border-bottom: 3px solid transparent;
-  transition: all 0.16s ease;
 }
 
 .auth-tab.active {
@@ -1226,7 +1229,6 @@ tfoot td {
   color: var(--black);
   cursor: pointer;
   text-align: center;
-  transition: all 0.15s ease;
 }
 
 .duty-pill:hover {
@@ -1581,7 +1583,7 @@ tfoot td {
   }
 }
 
-</style>
+  </style>
 </head>
 <body>
   <!-- ==================== LOGIN & ACCOUNT GATE ==================== -->
@@ -3244,8 +3246,6 @@ tfoot td {
 
 </script>
   <script>
-// Seed school logo on first offline open
-if(!localStorage.getItem("rdhs_phone_logo_seeded")){localStorage.setItem("rdhs_phone_logo_seeded","1");}
 /* ==========================================================================
    RUBONA DESTINY HIGH SCHOOL — MUBENDE
    Complete School Management System Logic
@@ -3316,6 +3316,7 @@ if(!localStorage.getItem("rdhs_phone_logo_seeded")){localStorage.setItem("rdhs_p
   let syncInProgress = false;
   let rememberedUser = null;
   const IS_DESKTOP_APP = /Electron/i.test(navigator.userAgent);
+  const IS_ANDROID_APP = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
 
   // ========================================================================
   // PERSISTENCE (INDEXEDDB VAULT + SYNC QUEUE) & UTILITIES
@@ -4131,7 +4132,7 @@ if(!localStorage.getItem("rdhs_phone_logo_seeded")){localStorage.setItem("rdhs_p
     document.getElementById("feesEditBadge").style.display = "inline-block";
     document.getElementById("feesFormTitle").textContent = `Editing Fee Record — ${f.studentName}`;
     updateFeeBalancePreview();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   window.deleteFee = async function (id) {
@@ -4326,7 +4327,7 @@ if(!localStorage.getItem("rdhs_phone_logo_seeded")){localStorage.setItem("rdhs_p
     document.getElementById("stuPhotoPreview").innerHTML = s.photo ? `<img src="${s.photo}" alt="Preview" />` : "No Photo";
     document.getElementById("regEditBadge").style.display = "inline-block";
     document.getElementById("regFormTitle").textContent = `Editing Student — ${s.name}`;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   window.deleteStudent = async function (id) {
@@ -4458,7 +4459,7 @@ if(!localStorage.getItem("rdhs_phone_logo_seeded")){localStorage.setItem("rdhs_p
     document.getElementById("staffPhotoData").value = st.photo || "";
     document.getElementById("staffPhotoPreview").innerHTML = st.photo ? `<img src="${st.photo}" alt="Preview" />` : "No Photo";
     document.getElementById("staffEditBadge").style.display = "inline-block";
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   window.deleteStaff = async function (id) {
@@ -4731,7 +4732,7 @@ if(!localStorage.getItem("rdhs_phone_logo_seeded")){localStorage.setItem("rdhs_p
     }
     document.getElementById("payEditBadge").style.display = "inline-block";
     updateStaffPayPreview();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   window.deletePayroll = async function (id) {
@@ -4904,7 +4905,7 @@ if(!localStorage.getItem("rdhs_phone_logo_seeded")){localStorage.setItem("rdhs_p
     document.getElementById("expDay").value = e.day;
     document.getElementById("expYear").value = e.year;
     document.getElementById("expEditBadge").style.display = "inline-block";
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   window.deleteExpense = async function (id) {
@@ -5947,17 +5948,22 @@ if(!localStorage.getItem("rdhs_phone_logo_seeded")){localStorage.setItem("rdhs_p
       if (IS_DESKTOP_APP) {
         b.textContent = navigator.onLine ? "Desktop App • Offline Ready" : "Desktop App • Working Offline";
         b.className = "badge badge-green";
+      } else if (IS_ANDROID_APP) {
+        b.textContent = "Android App • Independent Offline";
+        b.className = "badge badge-green";
       } else {
         b.textContent = navigator.onLine ? "Online • Sync Ready" : "Working Offline";
         b.className = navigator.onLine ? "badge badge-green" : "badge badge-orange";
       }
       updateSyncBadge();
     };
-    if (IS_DESKTOP_APP) {
+    if (IS_DESKTOP_APP || IS_ANDROID_APP) {
       const topInst = document.getElementById("btnTopInstall");
-      if (topInst) topInst.textContent = "Phone / Offline Copy";
+      if (topInst) topInst.style.display = IS_ANDROID_APP ? "none" : "inline-flex";
       const sideInst = document.getElementById("btnOpenInstallModal");
-      if (sideInst) sideInst.textContent = "Phone / Offline Copy";
+      if (sideInst) sideInst.style.display = IS_ANDROID_APP ? "none" : "inline-flex";
+      if (IS_DESKTOP_APP && topInst) topInst.textContent = "Phone / Offline Copy";
+      if (IS_DESKTOP_APP && sideInst) sideInst.textContent = "Phone / Offline Copy";
     }
     window.addEventListener("online", () => {
       updateOnlineBadge();
@@ -5985,7 +5991,7 @@ if(!localStorage.getItem("rdhs_phone_logo_seeded")){localStorage.setItem("rdhs_p
       }
     }, 30000);
 
-    if (!IS_DESKTOP_APP && "serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+    if (!IS_DESKTOP_APP && !IS_ANDROID_APP && "serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
@@ -6834,6 +6840,6 @@ if(!localStorage.getItem("rdhs_phone_logo_seeded")){localStorage.setItem("rdhs_p
   document.addEventListener("DOMContentLoaded", init);
 })();
 
-</script>
+  </script>
 </body>
 </html>

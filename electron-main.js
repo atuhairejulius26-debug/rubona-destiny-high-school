@@ -133,6 +133,9 @@ function createWindow() {
     }
   });
 
+  // Keep desktop window view static (disable pinch-zoom scaling)
+  mainWin.webContents.setVisualZoomLevelLimits(1, 1).catch(() => {});
+
   // Never open external browsers or new browser tabs/windows
   mainWin.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   mainWin.webContents.on("will-navigate", (event, targetUrl) => {

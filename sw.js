@@ -1,4 +1,4 @@
-const CACHE_NAME = "rdhs-mubende-offline-v6";
+const CACHE_NAME = "rdhs-mubende-offline-v7";
 const ASSETS = [
   "./",
   "./index.html",

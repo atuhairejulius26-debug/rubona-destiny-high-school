@@ -884,7 +884,7 @@
     document.getElementById("feesEditBadge").style.display = "inline-block";
     document.getElementById("feesFormTitle").textContent = `Editing Fee Record — ${f.studentName}`;
     updateFeeBalancePreview();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   window.deleteFee = async function (id) {
@@ -1079,7 +1079,7 @@
     document.getElementById("stuPhotoPreview").innerHTML = s.photo ? `<img src="${s.photo}" alt="Preview" />` : "No Photo";
     document.getElementById("regEditBadge").style.display = "inline-block";
     document.getElementById("regFormTitle").textContent = `Editing Student — ${s.name}`;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   window.deleteStudent = async function (id) {
@@ -1211,7 +1211,7 @@
     document.getElementById("staffPhotoData").value = st.photo || "";
     document.getElementById("staffPhotoPreview").innerHTML = st.photo ? `<img src="${st.photo}" alt="Preview" />` : "No Photo";
     document.getElementById("staffEditBadge").style.display = "inline-block";
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   window.deleteStaff = async function (id) {
@@ -1484,7 +1484,7 @@
     }
     document.getElementById("payEditBadge").style.display = "inline-block";
     updateStaffPayPreview();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   window.deletePayroll = async function (id) {
@@ -1657,7 +1657,7 @@
     document.getElementById("expDay").value = e.day;
     document.getElementById("expYear").value = e.year;
     document.getElementById("expEditBadge").style.display = "inline-block";
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   };
 
   window.deleteExpense = async function (id) {

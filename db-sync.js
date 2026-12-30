@@ -249,7 +249,12 @@
   // SERVER API & OFFLINE SYNC ENGINE
   // ========================================================================
 
+  function isNativeAndroidApp() {
+    return Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+  }
+
   function hasHttpBackend() {
+    if (isNativeAndroidApp()) return false;
     return location.protocol === "http:" || location.protocol === "https:";
   }
 

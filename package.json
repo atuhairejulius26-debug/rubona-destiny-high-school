@@ -1,0 +1,52 @@
+{
+  "name": "rubona-destiny-high-school",
+  "version": "2.0.0",
+  "description": "Offline-Capable School Financial & Academic Management System for Rubona Destiny High School Mubende",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "node server.js",
+    "desktop": "electron .",
+    "build:dir": "electron-builder --win dir",
+    "build:win": "electron-builder --win portable",
+    "cap:sync": "npx cap sync android",
+    "cap:android": "npx cap open android"
+  },
+  "author": "Rubona Destiny High School Mubende",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "ug.ac.rubonadestiny.sms",
+    "productName": "Rubona Destiny High School",
+    "asar": false,
+    "win": {
+      "icon": "icon-512.png",
+      "signAndEditExecutable": false,
+      "target": ["portable"]
+    },
+    "portable": {
+      "artifactName": "Rubona Destiny High School.exe"
+    },
+    "files": [
+      "index.html",
+      "download.html",
+      "styles.css",
+      "db-sync.js",
+      "app.js",
+      "server.js",
+      "electron-main.js",
+      "sw.js",
+      "manifest.webmanifest",
+      "logo.jpg",
+      "icon-192.png",
+      "icon-512.png",
+      "apple-touch-icon.png",
+      "favicon.ico"
+    ]
+  }
+}

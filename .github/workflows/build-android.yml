@@ -1,0 +1,71 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android/**"
+      - "index.html"
+      - "styles.css"
+      - "db-sync.js"
+      - "app.js"
+      - "capacitor.config.json"
+      - "prepare_www.cjs"
+      - ".github/workflows/build-android.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor & sync Android assets
+        run: |
+          npm install --no-save --no-audit --no-fund @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
+          node prepare_www.cjs
+          npx cap sync android
+
+      - name: Generate Android release signing key
+        run: |
+          keytool -genkeypair -v \
+            -keystore android/app/release-keystore.jks \
+            -alias rdhs \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass rdhsMubende2026 \
+            -keypass rdhsMubende2026 \
+            -dname "CN=Rubona Destiny High School, O=Rubona Destiny High School Mubende, L=Mubende, C=UG"
+
+      - name: Build signed Android Release APK
+        env:
+          RDHS_KS_PASS: rdhsMubende2026
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleRelease
+
+      - name: Upload Rubona.Destiny.High.School.apk to Release v2.0.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Rubona.Destiny.High.School.apk
+          gh release upload v2.0.0 Rubona.Destiny.High.School.apk --clobber

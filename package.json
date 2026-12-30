@@ -6,9 +6,10 @@
   "scripts": {
     "start": "node server.js",
     "desktop": "electron .",
+    "prepare:www": "node prepare_www.cjs",
     "build:dir": "electron-builder --win dir",
     "build:win": "electron-builder --win portable",
-    "cap:sync": "npx cap sync android",
+    "cap:sync": "node prepare_www.cjs && npx cap sync android",
     "cap:android": "npx cap open android"
   },
   "author": "Rubona Destiny High School Mubende",

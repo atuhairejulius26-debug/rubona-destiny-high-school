@@ -68,6 +68,7 @@
   let syncInProgress = false;
   let rememberedUser = null;
   const IS_DESKTOP_APP = /Electron/i.test(navigator.userAgent);
+  const IS_ANDROID_APP = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
 
   // ========================================================================
   // PERSISTENCE (INDEXEDDB VAULT + SYNC QUEUE) & UTILITIES
@@ -2699,17 +2700,22 @@
       if (IS_DESKTOP_APP) {
         b.textContent = navigator.onLine ? "Desktop App • Offline Ready" : "Desktop App • Working Offline";
         b.className = "badge badge-green";
+      } else if (IS_ANDROID_APP) {
+        b.textContent = "Android App • Independent Offline";
+        b.className = "badge badge-green";
       } else {
         b.textContent = navigator.onLine ? "Online • Sync Ready" : "Working Offline";
         b.className = navigator.onLine ? "badge badge-green" : "badge badge-orange";
       }
       updateSyncBadge();
     };
-    if (IS_DESKTOP_APP) {
+    if (IS_DESKTOP_APP || IS_ANDROID_APP) {
       const topInst = document.getElementById("btnTopInstall");
-      if (topInst) topInst.textContent = "Phone / Offline Copy";
+      if (topInst) topInst.style.display = IS_ANDROID_APP ? "none" : "inline-flex";
       const sideInst = document.getElementById("btnOpenInstallModal");
-      if (sideInst) sideInst.textContent = "Phone / Offline Copy";
+      if (sideInst) sideInst.style.display = IS_ANDROID_APP ? "none" : "inline-flex";
+      if (IS_DESKTOP_APP && topInst) topInst.textContent = "Phone / Offline Copy";
+      if (IS_DESKTOP_APP && sideInst) sideInst.textContent = "Phone / Offline Copy";
     }
     window.addEventListener("online", () => {
       updateOnlineBadge();
@@ -2737,7 +2743,7 @@
       }
     }, 30000);
 
-    if (!IS_DESKTOP_APP && "serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+    if (!IS_DESKTOP_APP && !IS_ANDROID_APP && "serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
